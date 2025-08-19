@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocorp Esport Team</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff6b35;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 0 0 10px #ff6b35;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+            text-shadow: 0 0 5px #ff6b35;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid #ff6b35;
+            color: #fff;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: #ff6b35;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 165, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 69, 0, 0.2) 0%, transparent 50%);
+            animation: fireGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes fireGlow {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff6b35;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { text-shadow: 0 0 20px #ff6b35; }
+            50% { text-shadow: 0 0 40px #ff6b35, 0 0 60px #ff6b35; }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b35, #ffa500);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            color: #fff;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Partners Banner */
+        .partners-banner {
+            background: #111;
+            padding: 20px 0;
+            overflow: hidden;
+            border-top: 2px solid #ff6b35;
+            border-bottom: 2px solid #ff6b35;
+        }
+
+        .partners-scroll {
+            display: flex;
+            animation: scroll 20s linear infinite;
+            width: calc(200px * 10);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .partner-logo {
+            width: 150px;
+            height: 80px;
+            margin: 0 25px;
+            background: #222;
+            border: 2px solid #ff6b35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: #ff6b35;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            min-height: 80vh;
+            padding: 120px 20px 80px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #ff6b35;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        /* News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .news-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid #ff6b35;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: #ff6b35;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .news-date {
+            color: #ffa500;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid #ff6b35;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .member-role {
+            background: #ff6b35;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        /* Matches Section */
+        .match-list {
+            margin-top: 40px;
+        }
+
+        .match-item {
+            background: linear-gradient(90deg, #1a1a2e, #16213e);
+            border-left: 4px solid #ff6b35;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .match-item:hover {
+            background: linear-gradient(90deg, #16213e, #1a1a2e);
+            transform: translateX(10px);
+        }
+
+        .match-info h3 {
+            color: #ff6b35;
+            margin-bottom: 5px;
+        }
+
+        .match-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .match-status.upcoming {
+            background: #ffa500;
+            color: #000;
+        }
+
+        .match-status.live {
+            background: #ff4444;
+            color: #fff;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.5; }
+        }
+
+        .match-status.finished {
+            background: #666;
+            color: #fff;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a0a;
+            padding: 40px 0;
+            border-top: 2px solid #ff6b35;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: #1a1a2e;
+            border: 2px solid #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6b35;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .social-link:hover {
+            background: #ff6b35;
+            color: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Decorative Elements */
+        .deco-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+            margin: 40px 0;
+        }
+
+        .deco-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #ff6b35;
+            border-radius: 50%;
+            animation: dotPulse 1.5s infinite;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.3s; }
+        .dot:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes dotPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .news-grid, .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .match-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">OCORP</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')" data-fr="Accueil" data-en="Home">Accueil</a></li>
+                <li><a href="#" onclick="showSection('news')" data-fr="News" data-en="News">News</a></li>
+                <li><a href="#" onclick="showSection('matches')" data-fr="Matchs" data-en="Matches">Matchs</a></li>
+                <li><a href="#" onclick="showSection('team')" data-fr="Équipe" data-en="Team">Équipe</a></li>
+            </ul>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLanguage('fr')">🇫🇷</button>
+                <button class="lang-btn" onclick="switchLanguage('en')">🇬🇧</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="content-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 data-fr="OCORP ESPORT" data-en="OCORP ESPORT">OCORP ESPORT</h1>
+                <p data-fr="Équipe professionnelle Rainbow Six Siege" data-en="Professional Rainbow Six Siege Team">Équipe professionnelle Rainbow Six Siege</p>
+                <button class="cta-button" data-fr="Rejoignez-nous" data-en="Join Us">Rejoignez-nous</button>
+                <div class="deco-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Partners Banner -->
+        <div class="partners-banner">
+            <div class="partners-scroll">
+                <div class="partner-logo">PARTNER 1</div>
+                <div class="partner-logo">PARTNER 2</div>
+                <div class="partner-logo">PARTNER 3</div>
+                <div class="partner-logo">PARTNER 4</div>
+                <div class="partner-logo">PARTNER 5</div>
+                <div class="partner-logo">PARTNER 1</div>
+                <div class="partner-logo">PARTNER 2</div>
+                <div class="partner-logo">PARTNER 3</div>
+                <div class="partner-logo">PARTNER 4</div>
+                <div class="partner-logo">PARTNER 5</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="content-section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Actualités" data-en="News">Actualités</h2>
+            <div class="deco-line"></div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">19 Août 2025</div>
+                    <h3 class="news-title" data-fr="Victoire écrasante contre Team Alpha" data-en="Crushing Victory Against Team Alpha">Victoire écrasante contre Team Alpha</h3>
+                    <p data-fr="Notre équipe a dominé le match avec un score de 7-2, démontrant une stratégie parfaite et une coordination exceptionnelle." data-en="Our team dominated the match with a 7-2 score, demonstrating perfect strategy and exceptional coordination.">Notre équipe a dominé le match avec un score de 7-2, démontrant une stratégie parfaite et une coordination exceptionnelle.</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">15 Août 2025</div>
+                    <h3 class="news-title" data-fr="Nouveau partenariat annoncé" data-en="New Partnership Announced">Nouveau partenariat annoncé</h3>
+                    <p data-fr="Nous sommes fiers d'annoncer notre nouveau partenariat avec une marque gaming prestigieuse qui nous soutiendra dans nos futurs tournois." data-en="We are proud to announce our new partnership with a prestigious gaming brand that will support us in our future tournaments.">Nous sommes fiers d'annoncer notre nouveau partenariat avec une marque gaming prestigieuse qui nous soutiendra dans nos futurs tournois.</p>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">10 Août 2025</div>
+                    <h3 class="news-title" data-fr="Qualification pour les playoffs" data-en="Qualified for Playoffs">Qualification pour les playoffs</h3>
+                    <p data-fr="Après une saison intense, OCORP s'est qualifiée pour les playoffs du championnat national avec une performance remarquable." data-en="After an intense season, OCORP qualified for the national championship playoffs with a remarkable performance.">Après une saison intense, OCORP s'est qualifiée pour les playoffs du championnat national avec une performance remarquable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Matches Section -->
+    <section id="matches" class="content-section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Calendrier des Matchs" data-en="Match Schedule">Calendrier des Matchs</h2>
+            <div class="deco-line"></div>
+            <div class="match-list">
+                <div class="match-item">
+                    <div class="match-info">
+                        <h3>OCORP vs Team Vortex</h3>
+                        <p data-fr="25 Août 2025 - 20:00 CET" data-en="August 25, 2025 - 8:00 PM CET">25 Août 2025 - 20:00 CET</p>
+                        <p data-fr="Playoffs - Demi-finale" data-en="Playoffs - Semi-final">Playoffs - Demi-finale</p>
+                    </div>
+                    <div class="match-status upcoming" data-fr="À venir" data-en="Upcoming">À venir</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-info">
+                        <h3>OCORP vs Nexus Gaming</h3>
+                        <p data-fr="22 Août 2025 - 19:30 CET" data-en="August 22, 2025 - 7:30 PM CET">22 Août 2025 - 19:30 CET</p>
+                        <p data-fr="Championnat National" data-en="National Championship">Championnat National</p>
+                    </div>
+                    <div class="match-status live" data-fr="En cours" data-en="Live">En cours</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-info">
+                        <h3>OCORP vs Team Alpha</h3>
+                        <p data-fr="19 Août 2025 - 18:00 CET" data-en="August 19, 2025 - 6:00 PM CET">19 Août 2025 - 18:00 CET</p>
+                        <p data-fr="Résultat: 7-2 (Victoire)" data-en="Result: 7-2 (Victory)">Résultat: 7-2 (Victoire)</p>
+                    </div>
+                    <div class="match-status finished" data-fr="Terminé" data-en="Finished">Terminé</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="content-section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Notre Équipe" data-en="Our Team">Notre Équipe</h2>
+            <div class="deco-line"></div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-role" data-fr="Capitaine" data-en="Captain">Capitaine</div>
+                    <h3 class="member-name">FireStorm_R6</h3>
+                    <p data-fr="Leader stratégique et joueur expérimenté" data-en="Strategic leader and experienced player">Leader stratégique et joueur expérimenté</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-role" data-fr="Joueur" data-en="Player">Joueur</div>
+                    <h3 class="member-name">ShadowHunter</h3>
+                    <p data-fr="Spécialiste en reconnaissance et flanking" data-en="Specialist in reconnaissance and flanking">Spécialiste en reconnaissance et flanking</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-role" data-fr="Joueur" data-en="Player">Joueur</div>
+                    <h3 class="member-name">IronWall_99</h3>
+                    <p data-fr="Expert en défense et ancrage" data-en="Expert in defense and anchoring">Expert en défense et ancrage</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-role" data-fr="Joueur" data-en="Player">Joueur</div>
+                    <h3 class="member-name">BlitzKrieg</h3>
+                    <p data-fr="Spécialiste des entrées et fragger" data-en="Entry specialist and fragger">Spécialiste des entrées et fragger</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-role" data-fr="Support" data-en="Support">Support</div>
+                    <h3 class="member-name">FlexSupport</h3>
+                    <p data-fr="Joueur polyvalent et soutien tactique" data-en="Versatile player and tactical support">Joueur polyvalent et soutien tactique</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-role" data-fr="Manager" data-en="Manager">Manager</div>
+                    <h3 class="member-name">StrategyMind</h3>
+                    <p data-fr="Responsable équipe et coordination" data-en="Team manager and coordination">Responsable équipe et coordination</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-role" data-fr="Responsable Esport" data-en="Esport Manager">Responsable Esport</div>
+                    <h3 class="member-name">EsportLeader</h3>
+                    <p data-fr="Gestion des compétitions et partenariats" data-en="Competition management and partnerships">Gestion des compétitions et partenariats</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-role" data-fr="Directeur" data-en="Director">Directeur</div>
+                    <h3 class="member-name">DirectorOcorp</h3>
+                    <p data-fr="Direction générale de l'organisation" data-en="General management of the organization">Direction générale de l'organisation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#" class="social-link" title="Twitter">TW</a>
+                <a href="#" class="social-link" title="Twitch">TV</a>
+                <a href="#" class="social-link" title="Instagram">IG</a>
+                <a href="#" class="social-link" title="YouTube">YT</a>
+                <a href="#" class="social-link" title="TikTok">TT</a>
+            </div>
+            <div class="deco-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <p>&copy; 2025 OCORP Esport Team. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'fr';
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update navigation active state
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.style.color = '#fff';
+            });
+            
+            // Find and highlight current nav link
+            const currentLink = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (currentLink) {
+                currentLink.style.color = '#ff6b35';
+            }
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Update language buttons
+            const langBtns = document.querySelectorAll('.lang-btn');
+            langBtns.forEach(btn => btn.classList.remove('active'));
+            
+            if (lang === 'fr') {
+                langBtns[0].classList.add('active');
+            } else {
+                langBtns[1].classList.add('active');
+            }
+
+            // Update all translatable elements
+            const elements = document.querySelectorAll('[data-fr][data-en]');
+            elements.forEach(element => {
+                if (lang === 'fr') {
+                    element.textContent = element.getAttribute('data-fr');
+                } else {
+                    element.textContent = element.getAttribute('data-en');
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            
+            // Add some interactive effects
+            const ctaButton = document.querySelector('.cta-button');
+            ctaButton.addEventListener('click', function() {
+                alert(currentLang === 'fr' ? 'Contactez-nous pour rejoindre OCORP!' : 'Contact us to join OCORP!');
+            });
+
+            // Smooth scrolling for navigation
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                });
+            });
+
+            // Add fire particle effect on hero hover
+            const hero = document.querySelector('.hero');
+            hero.addEventListener('mousemove', function(e) {
+                const rect = hero.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                
+                hero.style.background = `
+                    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                    radial-gradient(circle at ${x}% ${y}%, rgba(255, 107, 53, 0.4) 0%, transparent 30%)
+                `;
+            });
+        });
+
+        // Add some dynamic effects
+        setInterval(() => {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                setTimeout(() => {
+                    dot.style.boxShadow = '0 0 15px #ff6b35';
+                    setTimeout(() => {
+                        dot.style.boxShadow = 'none';
+                    }, 500);
+                }, index * 200);
+            });
+        }, 3000);
+
+        // Add glitch effect to logo occasionally
+        setInterval(() => {
+            const logo = document.querySelector('.logo');
+            logo.style.textShadow = '2px 0 #ff0000, -2px 0 #00ff00';
+            setTimeout(() => {
+                logo.style.textShadow = '0 0 10px #ff6b35';
+            }, 100);
+        }, 8000);
+
+        // Add floating animation to team cards
+        const teamMembers = document.querySelectorAll('.team-member');
+        teamMembers.forEach((member, index) => {
+            member.style.animationDelay = `${index * 0.2}s`;
+            member.style.animation = 'float 3s ease-in-out infinite';
+        });
+
+        // CSS for floating animation (add to head)
+        const floatStyle = document.createElement('style');
+        floatStyle.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+            
+            .team-member:hover {
+                animation-play-state: paused;
+            }
+        `;
+        document.head.appendChild(floatStyle);
+    </script>
+</body>
+</html>
